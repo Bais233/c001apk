@@ -29,6 +29,7 @@ import 'router/app_pages.dart';
 import 'router/page_transitions.dart';
 import 'utils/storage_util.dart';
 import 'utils/app_theme.dart';
+import 'utils/app_font.dart';
 import 'utils/desktop_window.dart';
 import 'utils/android_links.dart';
 import 'utils/utils.dart';
@@ -44,6 +45,8 @@ void main() async {
   ]);
 
   await GStorage.init();
+  // Register the selected user font before the first frame renders.
+  await AppFont.init();
   if (Platform.isWindows) {
     // The runner has already opened the window at its remembered size and
     // colour; only the minimum size and the memory are set up here.
@@ -165,6 +168,7 @@ class _C001APKAPPState extends State<C001APKAPP> {
           SettingsBoxKey.staticColor,
           SettingsBoxKey.selectedTheme,
           SettingsBoxKey.fontScale,
+          SettingsBoxKey.customFont,
         ]),
         builder: (context, settings, _) =>
             _buildApp(context, lightDynamic, darkDynamic),
@@ -180,6 +184,7 @@ class _C001APKAPPState extends State<C001APKAPP> {
         GStorage.settings.get(SettingsBoxKey.staticColor, defaultValue: 0);
     double fontScale =
         GStorage.settings.get(SettingsBoxKey.fontScale, defaultValue: 1.0);
+    final fontFamily = AppFont.activeFamily;
     ColorScheme? lightColorScheme;
     ColorScheme? darkColorScheme;
     if (lightDynamic != null && darkDynamic != null && useMaterial) {
@@ -197,6 +202,7 @@ class _C001APKAPPState extends State<C001APKAPP> {
     }
 
     final lightTheme = applyAppTypography(ThemeData(
+      fontFamily: fontFamily,
       colorScheme: lightColorScheme,
       useMaterial3: true,
       navigationBarTheme: NavigationBarThemeData(
@@ -207,7 +213,8 @@ class _C001APKAPPState extends State<C001APKAPP> {
         actionTextColor: lightColorScheme.primary,
         backgroundColor: lightColorScheme.secondaryContainer,
         closeIconColor: lightColorScheme.secondary,
-        contentTextStyle: TextStyle(color: lightColorScheme.secondary),
+        contentTextStyle: TextStyle(
+            color: lightColorScheme.secondary, fontFamily: fontFamily),
         elevation: 20,
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
@@ -235,6 +242,7 @@ class _C001APKAPPState extends State<C001APKAPP> {
       ),
     ));
     final darkTheme = applyAppTypography(ThemeData(
+      fontFamily: fontFamily,
       colorScheme: darkColorScheme,
       useMaterial3: true,
       pageTransitionsTheme: const PageTransitionsTheme(
@@ -252,7 +260,8 @@ class _C001APKAPPState extends State<C001APKAPP> {
         actionTextColor: darkColorScheme.primary,
         backgroundColor: darkColorScheme.secondaryContainer,
         closeIconColor: darkColorScheme.secondary,
-        contentTextStyle: TextStyle(color: darkColorScheme.secondary),
+        contentTextStyle: TextStyle(
+            color: darkColorScheme.secondary, fontFamily: fontFamily),
         elevation: 20,
       ),
       popupMenuTheme: PopupMenuThemeData(

@@ -328,6 +328,15 @@ class GStorage {
     settings.put(SettingsBoxKey.fontScale, value);
   }
 
+  /// Stored file name of the user-imported font, empty for the default.
+  static String get customFont {
+    return settings.get(SettingsBoxKey.customFont, defaultValue: '');
+  }
+
+  static void setCustomFont(String value) {
+    settings.put(SettingsBoxKey.customFont, value);
+  }
+
   static int get followType {
     return settings.get(SettingsBoxKey.followType, defaultValue: 0);
   }
@@ -587,6 +596,7 @@ class SettingsBoxKey {
       selectedTheme = 'selectedTheme',
       szlmId = 'szlmId',
       fontScale = 'fontScale',
+      customFont = 'customFont',
       readingMode = 'readingMode',
       hideHomePublishButton = 'hideHomePublishButton',
       desktopWindowSize = 'desktopWindowSize',

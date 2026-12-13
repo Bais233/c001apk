@@ -20,6 +20,7 @@ import '../../components/settings/drop_down_menu_item.dart';
 import '../../components/settings/item_title.dart';
 import '../../components/settings/media_auto_load_settings.dart';
 import '../../components/settings/navigation_appearance_settings.dart';
+import '../../components/settings/app_font_settings.dart';
 import '../../components/settings/switch_item.dart';
 import '../../constants/constants.dart';
 import '../../pages/blacklist/black_list_page.dart' show BlackListType;
@@ -233,6 +234,8 @@ class _SettingsDetailPageState extends State<SettingsDetailPage> {
             ]),
             const ItemTitle(title: '导航栏'),
             const NavigationAppearanceSettings(),
+            const ItemTitle(title: '字体'),
+            const AppFontSettings(),
             const ItemTitle(title: '主页'),
             ExpressiveListSection(children: [
               ValueListenableBuilder(
