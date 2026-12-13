@@ -234,8 +234,6 @@ class _SettingsDetailPageState extends State<SettingsDetailPage> {
             ]),
             const ItemTitle(title: '导航栏'),
             const NavigationAppearanceSettings(),
-            const ItemTitle(title: '字体'),
-            const AppFontSettings(),
             const ItemTitle(title: '主页'),
             ExpressiveListSection(children: [
               ValueListenableBuilder(
@@ -270,6 +268,8 @@ class _SettingsDetailPageState extends State<SettingsDetailPage> {
                 defaultValue: false,
               ),
             ]),
+            const ItemTitle(title: '字体'),
+            const AppFontSettings(),
           ],
         SettingsSection.follow => [
             ValueListenableBuilder(
