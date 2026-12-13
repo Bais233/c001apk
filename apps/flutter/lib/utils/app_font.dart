@@ -36,7 +36,7 @@ class AppFont {
 
   /// Engine family for a stored file name.
   static String familyFor(String storedFileName) =>
-      '$familyPrefix_${_hashPart(storedFileName)}';
+      '${familyPrefix}_${_hashPart(storedFileName)}';
 
   /// Human-readable font name for a stored file name.
   static String displayNameOf(String storedFileName) {
@@ -83,7 +83,7 @@ class AppFont {
     final dir = await fontDirectory();
     final file = File('${dir.path}${Platform.pathSeparator}$selected');
     if (!file.existsSync()) {
-      await GStorage.setCustomFont('');
+      GStorage.setCustomFont('');
       return;
     }
     await _register(file);
@@ -134,14 +134,14 @@ class AppFont {
   /// selection when the file is missing or the engine rejects it.
   static Future<bool> select(String storedFileName) async {
     if (storedFileName.isEmpty) {
-      await GStorage.setCustomFont('');
+      GStorage.setCustomFont('');
       return true;
     }
     final dir = await fontDirectory();
     final file = File('${dir.path}${Platform.pathSeparator}$storedFileName');
     if (!file.existsSync()) return false;
     if (!await _register(file)) return false;
-    await GStorage.setCustomFont(storedFileName);
+    GStorage.setCustomFont(storedFileName);
     return true;
   }
 
@@ -154,7 +154,7 @@ class AppFont {
       await file.delete();
     }
     if (GStorage.customFont == storedFileName) {
-      await GStorage.setCustomFont('');
+      GStorage.setCustomFont('');
     }
   }
 
